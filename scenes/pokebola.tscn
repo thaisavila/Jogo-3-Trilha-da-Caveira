@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ct7h1rx5afqrw"]
+
+[ext_resource type="Texture2D" uid="uid://rau5qdsh51g8" path="res://sprites/pokebola.png" id="1_eymu1"]
+[ext_resource type="Script" uid="uid://dau0nj7341myc" path="res://scripts/pokebola.gd" id="1_o37j6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_euk06"]
+radius = 5.0
+
+[node name="Pokebola" type="Area2D" unique_id=1505715210]
+collision_mask = 2
+script = ExtResource("1_o37j6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=507933032]
+texture = ExtResource("1_eymu1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=640225130]
+shape = SubResource("CircleShape2D_euk06")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

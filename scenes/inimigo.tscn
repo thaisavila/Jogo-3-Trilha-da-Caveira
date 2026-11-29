@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://w1am8um0tqt8"]
 
-[ext_resource type="Script" uid="uid://djhr4j4wnfie4" path="res://scenes/inimigo.gd" id="1_21tsg"]
+[ext_resource type="Script" uid="uid://djhr4j4wnfie4" path="res://scripts/inimigo.gd" id="1_21tsg"]
 [ext_resource type="Texture2D" uid="uid://cw3qt6ghvymok" path="res://sprites/rocket_right.png" id="1_61lki"]
 [ext_resource type="Texture2D" uid="uid://bp1f6hibsvw18" path="res://sprites/rocket_left.png" id="2_21tsg"]
 

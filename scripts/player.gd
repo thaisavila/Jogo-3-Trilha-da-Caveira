@@ -54,6 +54,7 @@ func tomar_dano(origem_x):
 	if invencivel:
 		return
 	invencivel = true
+	Global.perder_vida()
 
 	# empurra para o lado oposto ao da inimiga: se ela está à direita, vai para a esquerda
 	var lado = sign(global_position.x - origem_x)

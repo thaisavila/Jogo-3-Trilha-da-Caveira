@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="demo2"
-run/main_scene="uid://rwy0hnhc76u1"
+run/main_scene="uid://dqt5v1dxykhwv"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -27,6 +27,10 @@ window/size/window_width_override=1440
 window/size/window_height_override=810
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
+
+[gui]
+
+theme/custom_font="uid://ce7dvaqggrfe2"
 
 [layer_names]
 

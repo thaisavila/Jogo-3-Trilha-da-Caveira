@@ -56,6 +56,7 @@ func _on_hitbox_body_entered(body):
 
 func morrer():
 	morto = true
+	Global.ganhar_pontos(100)
 	set_physics_process(false)   # para de andar
 	# desliga as áreas e a colisão (set_deferred = "faz no fim do quadro",
 	# porque o Godot não deixa mexer em física no meio de um sinal de física)
