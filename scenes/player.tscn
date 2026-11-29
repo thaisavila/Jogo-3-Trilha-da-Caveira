@@ -21,6 +21,6 @@ animation = &"parado"
 [node name="Camera2D" type="Camera2D" parent="." unique_id=253786937]
 limit_left = 0
 limit_top = 0
-limit_right = 2928
+limit_right = 2935
 limit_bottom = 270
 position_smoothing_enabled = true

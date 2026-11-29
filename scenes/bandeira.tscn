@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://deiastxmkgd0f"]
+
+[ext_resource type="Script" uid="uid://cteyifp8875ow" path="res://scripts/bandeira.gd" id="1_cvemw"]
+[ext_resource type="Texture2D" uid="uid://c08sgh24uyoc3" path="res://sprites/bandeira.png" id="2_oy7c3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_euk06"]
+size = Vector2(8, 48)
+
+[node name="Bandeira" type="Area2D" unique_id=743217991]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_cvemw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=859922910]
+position = Vector2(0, -24)
+texture = ExtResource("2_oy7c3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1516317895]
+position = Vector2(0, -24)
+shape = SubResource("RectangleShape2D_euk06")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

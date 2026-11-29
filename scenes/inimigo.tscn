@@ -74,36 +74,37 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_euk06"]
-size = Vector2(14, 28)
+size = Vector2(12, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2ikp1"]
-size = Vector2(16, 6)
+size = Vector2(14, 5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_griol"]
-size = Vector2(18, 20)
+size = Vector2(14, 14)
 
 [node name="Inimigo" type="CharacterBody2D" unique_id=1336509283]
 collision_layer = 4
 script = ExtResource("1_21tsg")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1176478344]
+scale = Vector2(0.65, 0.65)
 sprite_frames = SubResource("SpriteFrames_euk06")
 animation = &"andando_direita"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=619760254]
-position = Vector2(0, 4)
+position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_euk06")
 
 [node name="DetectorBorda" type="RayCast2D" parent="." unique_id=1607453129]
-position = Vector2(-10, 10)
-target_position = Vector2(0, 16)
+position = Vector2(-8, 6)
+target_position = Vector2(0, 14)
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=1090667260]
 collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=33068815]
-position = Vector2(0, -10)
+position = Vector2(0, -9)
 shape = SubResource("RectangleShape2D_2ikp1")
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=113231583]
@@ -111,7 +112,7 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=2108222763]
-position = Vector2(0, 8)
+position = Vector2(0, 5)
 shape = SubResource("RectangleShape2D_griol")
 
 [connection signal="body_entered" from="Hurtbox" to="." method="_on_hurtbox_body_entered"]

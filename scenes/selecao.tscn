@@ -41,7 +41,7 @@ offset_left = -102.5
 offset_right = 102.5
 offset_bottom = 49.0
 grow_horizontal = 2
-text = "\"Escolha seu personagem\"
+text = "Escolha seu personagem
 "
 horizontal_alignment = 1
 
