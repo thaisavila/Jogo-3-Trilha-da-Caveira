@@ -57,6 +57,7 @@ func _on_hitbox_body_entered(body):
 func morrer():
 	morto = true
 	Global.ganhar_pontos(100)
+	Global.derrotar_inimigo()
 	set_physics_process(false)   # para de andar
 	# desliga as áreas e a colisão (set_deferred = "faz no fim do quadro",
 	# porque o Godot não deixa mexer em física no meio de um sinal de física)
@@ -69,3 +70,6 @@ func morrer():
 	var tween = create_tween()
 	tween.tween_property(anim, "modulate:a", 0.0, 0.4)
 	tween.tween_callback(queue_free)   # depois de sumir, remove da cena
+	
+func _ready():
+	Global.registrar_inimigo()

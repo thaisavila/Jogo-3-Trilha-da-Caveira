@@ -84,7 +84,7 @@ position = Vector2(1583, 59)
 [node name="Inimigo7" parent="." unique_id=592429503 instance=ExtResource("4_rv1d8")]
 position = Vector2(2375, 217)
 
-[node name="TelaVitoria" type="CanvasLayer" parent="." unique_id=2032522469]
+[node name="TelaVitoria" type="CanvasLayer" parent="." unique_id=2032522469 groups=["tela_vitoria"]]
 process_mode = 3
 layer = 10
 script = ExtResource("5_8jcsj")
@@ -233,7 +233,7 @@ text = "Tentar de novo"
 [node name="Bandeira" parent="." unique_id=743217991 instance=ExtResource("6_mxtig")]
 position = Vector2(2811, 238)
 
-[node name="HDU" type="CanvasLayer" parent="." unique_id=2081429480]
+[node name="HDU" type="CanvasLayer" parent="." unique_id=2081429480 groups=["hud"]]
 script = ExtResource("9_2qbew")
 
 [node name="Coracoes" type="HBoxContainer" parent="HDU" unique_id=2077532295]
@@ -269,6 +269,37 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 2
 theme_override_font_sizes/font_size = 8
 text = "Pontos: 0"
+
+[node name="Rockets" type="Label" parent="HDU" unique_id=2129074237]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -73.0
+offset_top = 18.0
+offset_right = -26.0
+offset_bottom = 45.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "Rockets: 0/0
+"
+
+[node name="Aviso" type="Label" parent="HDU" unique_id=56557224]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 40.0
+offset_right = 20.0
+offset_bottom = 63.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
 
 [node name="Pokebola" parent="." unique_id=1505715210 instance=ExtResource("11_fu2tn")]
 position = Vector2(578, 81)

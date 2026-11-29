@@ -1,6 +1,10 @@
 extends Area2D
 
 func _on_body_entered(body):
-	if body.is_in_group("player"):
-		# chama a função "mostrar" em todo nó do grupo "tela_vitoria"
+	if not body.is_in_group("player"):
+		return
+	if Global.todos_derrotados():
 		get_tree().call_group("tela_vitoria", "mostrar")
+	else:
+		print("faltam inimigas: ", Global.inimigos_derrotados, "/", Global.inimigos_total)
+		get_tree().call_group("hud", "mostrar_aviso", "Derrote todas as Rocket girls!")
