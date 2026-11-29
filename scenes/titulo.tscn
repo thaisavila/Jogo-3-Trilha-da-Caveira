@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dqt5v1dxykhwv"]
 
 [ext_resource type="Script" uid="uid://cxtam3tvjir58" path="res://scripts/titulo.gd" id="1_7vp8q"]
-[ext_resource type="Texture2D" uid="uid://cs8ds75qwaweh" path="res://sprites/titulo.png" id="1_c5c4m"]
 [ext_resource type="Texture2D" uid="uid://phii3ahl5tys" path="res://sprites/botao_iniciar.png" id="2_7vp8q"]
+[ext_resource type="Texture2D" uid="uid://c0v8222c533xs" path="res://sprites/titulo_rocket_rush.png" id="2_pww10"]
 [ext_resource type="Texture2D" uid="uid://05vmg845ynm2" path="res://sprites/botao_iniciar_pressionado.png" id="3_pww10"]
 [ext_resource type="Texture2D" uid="uid://cc7cdpqhrx8x3" path="res://sprites/botao_iniciar_hover.png" id="4_70cxj"]
 
@@ -22,7 +22,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_c5c4m")
+texture = ExtResource("2_pww10")
 
 [node name="BotaoIniciar" type="TextureButton" parent="." unique_id=1744366855]
 layout_mode = 1
@@ -32,9 +32,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -47.0
-offset_top = -48.0
+offset_top = -55.0
 offset_right = 47.0
-offset_bottom = -8.0
+offset_bottom = -15.0
 grow_horizontal = 2
 grow_vertical = 0
 texture_normal = ExtResource("2_7vp8q")
