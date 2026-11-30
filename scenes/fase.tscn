@@ -145,6 +145,37 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_euk06")
 text = "Equipe Rocket decolando na velocidade da luz!"
 autowrap_mode = 2
 
+[node name="Creditos" type="Label" parent="TelaVitoria" unique_id=883474821]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -71.0
+offset_top = -111.0
+offset_right = 71.0
+offset_bottom = 111.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "CRÉDITOS
+
+Desenvolvido por
+Sarah  Rodrigues
+
+Sprites de Red, Leaf e Equipe Rocket:
+Pokémon FireRed / LeafGreen
+© Nintendo / Game Freak
+Folha do Red recortada por Bonzai
+
+Balão e pokébola: arte baseada em
+Pokémon © Nintendo / Game Freak
+
+Fonte: Press Start 2P (CodeMan38)
+Feito com Godot Engine"
+horizontal_alignment = 1
+
 [node name="TelaDerrota" type="CanvasLayer" parent="." unique_id=88896719]
 process_mode = 3
 layer = 10
