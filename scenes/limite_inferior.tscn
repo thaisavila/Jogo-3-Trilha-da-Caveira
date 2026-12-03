@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cxv2m5s8mbq87"]
+
+[ext_resource type="Script" uid="uid://bf0u7o8yigtkf" path="res://scripts/limiteInferior.gd" id="1_m552r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ds1vb"]
+size = Vector2(2508.5, 68)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ia20i"]
+size = Vector2(2515.5, 20)
+
+[node name="LimiteInferior" type="StaticBody2D" unique_id=1522457923]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1243866291]
+collision_mask = 2
+script = ExtResource("1_m552r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1945069945]
+position = Vector2(1312.75, 834)
+shape = SubResource("RectangleShape2D_ds1vb")
+debug_color = Color(0.96670693, 0.17317036, 0.16410473, 0.41960785)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=147663196]
+position = Vector2(1320.25, 873)
+shape = SubResource("RectangleShape2D_ia20i")
+debug_color = Color(0.24960512, 0.6351052, 0.073906995, 0.41960785)
