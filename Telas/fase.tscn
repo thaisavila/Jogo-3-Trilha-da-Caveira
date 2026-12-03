@@ -3,14 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://d04nqjagmisuw" path="res://sprites/fundo.png" id="1_tgoi4"]
 [ext_resource type="Texture2D" uid="uid://ch8p5jylrbolp" path="res://sprites/floor.png" id="2_imrr5"]
 [ext_resource type="PackedScene" uid="uid://dhrfkwxyssvp5" path="res://scenes/player.tscn" id="3_imrr5"]
+[ext_resource type="PackedScene" uid="uid://dlhv7g04h28cc" path="res://Telas/tela_vitoria.tscn" id="4_h1ims"]
 [ext_resource type="PackedScene" uid="uid://w1am8um0tqt8" path="res://scenes/inimigo.tscn" id="4_rv1d8"]
-[ext_resource type="Script" uid="uid://n2wcfcw7wq11" path="res://scripts/tela_vitoria.gd" id="5_8jcsj"]
-[ext_resource type="Texture2D" uid="uid://cw3qt6ghvymok" path="res://sprites/rocket_right.png" id="6_gq3hs"]
+[ext_resource type="PackedScene" uid="uid://c1rjjb78d82c6" path="res://Telas/tela_derrota.tscn" id="5_ew06b"]
 [ext_resource type="PackedScene" uid="uid://deiastxmkgd0f" path="res://scenes/bandeira.tscn" id="6_mxtig"]
-[ext_resource type="Texture2D" uid="uid://up3i7c0bie46" path="res://sprites/balao.png" id="7_7qixj"]
-[ext_resource type="Script" uid="uid://lpbhmh6mmf4n" path="res://scripts/tela_derrota.gd" id="8_4vaes"]
-[ext_resource type="Script" uid="uid://cyng7tyya6dhe" path="res://scripts/hdu.gd" id="9_2qbew"]
-[ext_resource type="Texture2D" uid="uid://bqxdxdt8mov4c" path="res://sprites/coracao_cheio.png" id="10_fu2tn"]
+[ext_resource type="PackedScene" uid="uid://ddlyh3qru0ovc" path="res://scenes/hdu.tscn" id="10_yljr4"]
 [ext_resource type="PackedScene" uid="uid://ct7h1rx5afqrw" path="res://scenes/pokebola.tscn" id="11_fu2tn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rv1d8"]
@@ -23,27 +20,6 @@ texture = ExtResource("2_imrr5")
 [sub_resource type="TileSet" id="TileSet_2ikp1"]
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_rv1d8")
-
-[sub_resource type="Gradient" id="Gradient_2ikp1"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.083113454, 0.21240106, 0.35751978, 0.5158311, 0.6451187, 0.792876, 0.9010554, 1)
-colors = PackedColorArray(1, 0, 0.2509804, 1, 1, 0.8352941, 0, 1, 0, 0.33333334, 1, 1, 0, 0.81960785, 0.2901961, 1, 1, 0, 0.78431374, 1, 0.84313726, 0.49411765, 0.98039216, 1, 0.972549, 0.53333336, 0.1882353, 1, 0.42352942, 0.70980394, 0.8352941, 1, 1, 1, 1, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_euk06"]
-content_margin_left = 3.0
-content_margin_top = 3.0
-content_margin_right = 3.0
-content_margin_bottom = 3.0
-bg_color = Color(1, 1, 1, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
 
 [node name="fase" type="Node2D" unique_id=1776361311]
 metadata/_edit_horizontal_guides_ = [246.0]
@@ -63,283 +39,45 @@ tile_set = SubResource("TileSet_2ikp1")
 [node name="player" parent="." unique_id=1240183247 instance=ExtResource("3_imrr5")]
 position = Vector2(13, 221)
 
-[node name="Inimigo" parent="." unique_id=1336509283 instance=ExtResource("4_rv1d8")]
-position = Vector2(401, 109)
+[node name="TelaVitoria" parent="." unique_id=1870738954 instance=ExtResource("4_h1ims")]
 
-[node name="Inimigo2" parent="." unique_id=2138930339 instance=ExtResource("4_rv1d8")]
-position = Vector2(438, 218)
-
-[node name="Inimigo3" parent="." unique_id=774600436 instance=ExtResource("4_rv1d8")]
-position = Vector2(777, 172)
-
-[node name="Inimigo4" parent="." unique_id=112071804 instance=ExtResource("4_rv1d8")]
-position = Vector2(1015, 123)
-
-[node name="Inimigo5" parent="." unique_id=468523704 instance=ExtResource("4_rv1d8")]
-position = Vector2(1442, 139)
-
-[node name="Inimigo6" parent="." unique_id=1807922383 instance=ExtResource("4_rv1d8")]
-position = Vector2(1583, 59)
-
-[node name="Inimigo7" parent="." unique_id=592429503 instance=ExtResource("4_rv1d8")]
-position = Vector2(2375, 217)
-
-[node name="TelaVitoria" type="CanvasLayer" parent="." unique_id=2032522469 groups=["tela_vitoria"]]
-process_mode = 3
-layer = 10
-script = ExtResource("5_8jcsj")
-
-[node name="Button" type="Button" parent="TelaVitoria" unique_id=1163381719]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -30.5
-offset_top = -40.0
-offset_right = 30.5
-offset_bottom = -20.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_font_sizes/font_size = 8
-text = "Jogar de novo"
-
-[node name="Confetes" type="CPUParticles2D" parent="TelaVitoria" unique_id=776010841]
-position = Vector2(240, -10)
-emitting = false
-amount = 150
-lifetime = 4.0
-emission_shape = 3
-emission_rect_extents = Vector2(240, 1)
-direction = Vector2(0, 1)
-initial_velocity_min = 30.0
-initial_velocity_max = 80.0
-angular_velocity_min = -200.0
-angular_velocity_max = 200.0
-scale_amount_min = 2.0
-scale_amount_max = 4.0
-color = Color(0.42352942, 0.70980394, 0.8352941, 1)
-color_initial_ramp = SubResource("Gradient_2ikp1")
-
-[node name="decolagem" type="Node2D" parent="TelaVitoria" unique_id=105415523]
-position = Vector2(425, 199)
-
-[node name="rocketGirl" type="Sprite2D" parent="TelaVitoria/decolagem" unique_id=166438034]
-position = Vector2(0, 22)
-scale = Vector2(0.65, 0.65)
-texture = ExtResource("6_gq3hs")
-hframes = 4
-
-[node name="balão" type="Sprite2D" parent="TelaVitoria/decolagem" unique_id=1633385761]
-texture = ExtResource("7_7qixj")
-
-[node name="fala" type="Label" parent="TelaVitoria/decolagem" unique_id=2136658505]
-custom_minimum_size = Vector2(110, 0)
-offset_left = -150.0
-offset_top = -40.0
-offset_right = -40.0
-offset_bottom = -7.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 8
-theme_override_styles/normal = SubResource("StyleBoxFlat_euk06")
-text = "Equipe Rocket decolando na velocidade da luz!"
-autowrap_mode = 2
-
-[node name="Creditos" type="Label" parent="TelaVitoria" unique_id=883474821]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -71.0
-offset_top = -111.0
-offset_right = 71.0
-offset_bottom = 111.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 8
-text = "CRÉDITOS
-
-Desenvolvido por
-Sarah  Rodrigues
-
-Sprites de Red, Leaf e Equipe Rocket:
-Pokémon FireRed / LeafGreen
-© Nintendo / Game Freak
-Folha do Red recortada por Bonzai
-
-Balão e pokébola: arte baseada em
-Pokémon © Nintendo / Game Freak
-
-Fonte: Press Start 2P (CodeMan38)
-Feito com Godot Engine"
-horizontal_alignment = 1
-
-[node name="TelaDerrota" type="CanvasLayer" parent="." unique_id=88896719]
-process_mode = 3
-layer = 10
-script = ExtResource("8_4vaes")
-
-[node name="Fundo" type="ColorRect" parent="TelaDerrota" unique_id=1024088797]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 1)
-
-[node name="Jogador" type="AnimatedSprite2D" parent="TelaDerrota" unique_id=2015211072]
-position = Vector2(340, 228)
-
-[node name="decolagem" type="Node2D" parent="TelaDerrota" unique_id=2134382100]
-position = Vector2(425, 199)
-
-[node name="rocketGirl" type="Sprite2D" parent="TelaDerrota/decolagem" unique_id=336677172]
-position = Vector2(0, 22)
-scale = Vector2(0.65, 0.65)
-texture = ExtResource("6_gq3hs")
-hframes = 4
-
-[node name="balão" type="Sprite2D" parent="TelaDerrota/decolagem" unique_id=267386950]
-texture = ExtResource("7_7qixj")
-
-[node name="fala" type="Label" parent="TelaDerrota/decolagem" unique_id=327139057]
-custom_minimum_size = Vector2(110, 0)
-offset_left = -190.0
-offset_top = -40.0
-offset_right = -40.0
-offset_bottom = -7.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 8
-theme_override_styles/normal = SubResource("StyleBoxFlat_euk06")
-text = "Que pena! A Equipe Rocket fica com a vitória!"
-autowrap_mode = 2
-
-[node name="Creditos" type="Label" parent="TelaDerrota" unique_id=2050960582]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -71.0
-offset_top = -111.0
-offset_right = 71.0
-offset_bottom = 111.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 8
-text = "CRÉDITOS
-
-Desenvolvido por
-Sarah  Rodrigues
-
-Sprites de Red, Leaf e Equipe Rocket:
-Pokémon FireRed / LeafGreen
-© Nintendo / Game Freak
-Folha do Red recortada por Bonzai
-
-Balão e pokébola: arte baseada em
-Pokémon © Nintendo / Game Freak
-
-Fonte: Press Start 2P (CodeMan38)
-Feito com Godot Engine"
-horizontal_alignment = 1
-
-[node name="Button" type="Button" parent="TelaDerrota" unique_id=1229422944]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -33.5
-offset_top = -40.0
-offset_right = 33.5
-offset_bottom = -20.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_font_sizes/font_size = 8
-text = "Tentar de novo"
+[node name="TelaDerrota" parent="." unique_id=1412172676 instance=ExtResource("5_ew06b")]
 
 [node name="Bandeira" parent="." unique_id=743217991 instance=ExtResource("6_mxtig")]
 position = Vector2(2811, 238)
 
-[node name="HDU" type="CanvasLayer" parent="." unique_id=2081429480 groups=["hud"]]
-script = ExtResource("9_2qbew")
+[node name="HDU" parent="." unique_id=687326286 instance=ExtResource("10_yljr4")]
 
-[node name="Coracoes" type="HBoxContainer" parent="HDU" unique_id=2077532295]
-offset_left = 6.0
-offset_top = 6.0
-offset_right = 37.0
-offset_bottom = 14.0
-theme_override_constants/separation = 2
+[node name="inimigos" type="Node2D" parent="." unique_id=528712915]
 
-[node name="Coracao1" type="TextureRect" parent="HDU/Coracoes" unique_id=1672802423]
-layout_mode = 2
-texture = ExtResource("10_fu2tn")
+[node name="Inimigo" parent="inimigos" unique_id=1336509283 instance=ExtResource("4_rv1d8")]
+position = Vector2(401, 109)
 
-[node name="Coracao2" type="TextureRect" parent="HDU/Coracoes" unique_id=1841675826]
-layout_mode = 2
-texture = ExtResource("10_fu2tn")
+[node name="Inimigo2" parent="inimigos" unique_id=2138930339 instance=ExtResource("4_rv1d8")]
+position = Vector2(438, 218)
 
-[node name="Coracao3" type="TextureRect" parent="HDU/Coracoes" unique_id=856414453]
-layout_mode = 2
-texture = ExtResource("10_fu2tn")
+[node name="Inimigo3" parent="inimigos" unique_id=774600436 instance=ExtResource("4_rv1d8")]
+position = Vector2(777, 172)
 
-[node name="Pontos" type="Label" parent="HDU" unique_id=1223357217]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -66.0
-offset_top = 6.0
-offset_right = -26.0
-offset_bottom = 29.0
-grow_horizontal = 0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 8
-text = "Pontos: 0"
+[node name="Inimigo4" parent="inimigos" unique_id=112071804 instance=ExtResource("4_rv1d8")]
+position = Vector2(1015, 123)
 
-[node name="Rockets" type="Label" parent="HDU" unique_id=2129074237]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -73.0
-offset_top = 18.0
-offset_right = -26.0
-offset_bottom = 45.0
-grow_horizontal = 0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 8
-text = "Rockets: 0/0
-"
+[node name="Inimigo5" parent="inimigos" unique_id=468523704 instance=ExtResource("4_rv1d8")]
+position = Vector2(1442, 139)
 
-[node name="Aviso" type="Label" parent="HDU" unique_id=56557224]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -20.0
-offset_top = 40.0
-offset_right = 20.0
-offset_bottom = 63.0
-grow_horizontal = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 8
-horizontal_alignment = 1
+[node name="Inimigo6" parent="inimigos" unique_id=1807922383 instance=ExtResource("4_rv1d8")]
+position = Vector2(1583, 59)
 
-[node name="Pokebola" parent="." unique_id=1505715210 instance=ExtResource("11_fu2tn")]
+[node name="Inimigo7" parent="inimigos" unique_id=592429503 instance=ExtResource("4_rv1d8")]
+position = Vector2(2375, 217)
+
+[node name="Pokebolas" type="Node2D" parent="." unique_id=181064252]
+
+[node name="Pokebola" parent="Pokebolas" unique_id=1505715210 instance=ExtResource("11_fu2tn")]
 position = Vector2(578, 81)
 
-[node name="Pokebola2" parent="." unique_id=612576051 instance=ExtResource("11_fu2tn")]
+[node name="Pokebola2" parent="Pokebolas" unique_id=612576051 instance=ExtResource("11_fu2tn")]
 position = Vector2(1235, 96)
 
-[node name="Pokebola3" parent="." unique_id=620834686 instance=ExtResource("11_fu2tn")]
+[node name="Pokebola3" parent="Pokebolas" unique_id=620834686 instance=ExtResource("11_fu2tn")]
 position = Vector2(2153, 145)
-
-[connection signal="pressed" from="TelaVitoria/Button" to="TelaVitoria" method="_on_button_pressed"]
-[connection signal="pressed" from="TelaDerrota/Button" to="TelaDerrota" method="_on_button_pressed"]

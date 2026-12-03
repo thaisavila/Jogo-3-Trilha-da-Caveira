@@ -1,17 +1,9 @@
 [gd_scene format=3 uid="uid://rwy0hnhc76u1"]
 
 [ext_resource type="Script" uid="uid://m60wybvdyo1f" path="res://scripts/selecao.gd" id="1_dmgkh"]
-[ext_resource type="Texture2D" uid="uid://d04nqjagmisuw" path="res://sprites/fundo.png" id="1_g2fm4"]
-[ext_resource type="Texture2D" uid="uid://dypkhrtin1vkm" path="res://sprites/red_walk.png" id="2_dmgkh"]
-[ext_resource type="Texture2D" uid="uid://ch1pcltkuu1l4" path="res://sprites/leaf.png" id="3_eubx5"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_q8sed"]
-atlas = ExtResource("2_dmgkh")
-region = Rect2(0, 0, 24, 24)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_d7utn"]
-atlas = ExtResource("3_eubx5")
-region = Rect2(0, 0, 24, 24)
+[ext_resource type="Texture2D" uid="uid://bl5pbfhue87w2" path="res://assets/_Complete_static_BG_(288 x 208).png" id="2_b672y"]
+[ext_resource type="Texture2D" uid="uid://o66k25fxgyno" path="res://assets/Tommy/Victory_Pose (32 x 32).png" id="3_w3o5t"]
+[ext_resource type="Texture2D" uid="uid://dfo6k5xg4bpdu" path="res://assets/Twiggy/Victory_Pose (32 x 32).png" id="4_05oof"]
 
 [node name="Selecao" type="Control" unique_id=1008658286]
 layout_mode = 3
@@ -23,14 +15,10 @@ grow_vertical = 2
 script = ExtResource("1_dmgkh")
 metadata/_edit_use_anchors_ = true
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1212894511]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("1_g2fm4")
+[node name="CompleteStaticBg(288X208)" type="Sprite2D" parent="." unique_id=1172375664]
+position = Vector2(238.5, 149)
+scale = Vector2(1.6631944, 1.3846155)
+texture = ExtResource("2_b672y")
 
 [node name="Label" type="Label" parent="." unique_id=192793335]
 layout_mode = 1
@@ -65,8 +53,8 @@ theme_override_constants/separation = 30
 [node name="BotaoRed" type="Button" parent="HBoxContainer" unique_id=1594341022]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
-text = "Red"
-icon = SubResource("AtlasTexture_q8sed")
+text = "Maria"
+icon = ExtResource("4_05oof")
 icon_alignment = 1
 vertical_icon_alignment = 0
 expand_icon = true
@@ -74,9 +62,8 @@ expand_icon = true
 [node name="BotaoLeaf" type="Button" parent="HBoxContainer" unique_id=320042174]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
-text = "Leaf
-"
-icon = SubResource("AtlasTexture_d7utn")
+text = "João"
+icon = ExtResource("3_w3o5t")
 icon_alignment = 1
 vertical_icon_alignment = 0
 expand_icon = true

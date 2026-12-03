@@ -24,10 +24,8 @@ func _physics_process(delta):
 	elif is_on_floor() and not cai_das_bordas and not detector.is_colliding():
 		virar()
 
-	if direcao < 0:
-		anim.play("andando_esquerda")
-	else:
-		anim.play("andando_direita")
+	anim.flip_h = direcao < 0
+	anim.play("andando")
 
 func virar():
 	direcao *= -1
@@ -65,7 +63,7 @@ func morrer():
 	$Hitbox.set_deferred("monitoring", false)
 	$CollisionShape2D.set_deferred("disabled", true)
 	# animação de morte: fica de cabeça para baixo e some
-	anim.stop()
+	anim.play("morreu")
 	anim.flip_v = true
 	var tween = create_tween()
 	tween.tween_property(anim, "modulate:a", 0.0, 0.4)

@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://dlhv7g04h28cc"]
+
+[ext_resource type="Script" uid="uid://n2wcfcw7wq11" path="res://scripts/tela_vitoria.gd" id="1_3redg"]
+[ext_resource type="Texture2D" uid="uid://bm30uirkea2a3" path="res://assets/8 - Roach_Running (32 x 32).png" id="2_wy405"]
+[ext_resource type="Texture2D" uid="uid://cmcu6i3yyobbb" path="res://assets/buttonMenu.png" id="3_i8ljk"]
+
+[sub_resource type="Gradient" id="Gradient_2ikp1"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.083113454, 0.21240106, 0.35751978, 0.5158311, 0.6451187, 0.792876, 0.9010554, 1)
+colors = PackedColorArray(1, 0, 0.2509804, 1, 1, 0.8352941, 0, 1, 0, 0.33333334, 1, 1, 0, 0.81960785, 0.2901961, 1, 1, 0, 0.78431374, 1, 0.84313726, 0.49411765, 0.98039216, 1, 0.972549, 0.53333336, 0.1882353, 1, 0.42352942, 0.70980394, 0.8352941, 1, 1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_euk06"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="TelaVitoria" type="CanvasLayer" unique_id=1870738954 groups=["tela_vitoria"]]
+process_mode = 3
+layer = 10
+script = ExtResource("1_3redg")
+
+[node name="Confetes" type="CPUParticles2D" parent="." unique_id=1720951012]
+position = Vector2(240, -10)
+emitting = false
+amount = 150
+lifetime = 4.0
+emission_shape = 3
+emission_rect_extents = Vector2(240, 1)
+direction = Vector2(0, 1)
+initial_velocity_min = 30.0
+initial_velocity_max = 80.0
+angular_velocity_min = -200.0
+angular_velocity_max = 200.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(0.42352942, 0.70980394, 0.8352941, 1)
+color_initial_ramp = SubResource("Gradient_2ikp1")
+
+[node name="decolagem" type="Node2D" parent="." unique_id=2016474434]
+position = Vector2(425, 199)
+
+[node name="rocketGirl" type="Sprite2D" parent="decolagem" unique_id=1070338234]
+position = Vector2(7.199997, 13.199989)
+scale = Vector2(1.9499999, 2.075)
+texture = ExtResource("2_wy405")
+flip_h = true
+hframes = 2
+
+[node name="fala" type="Label" parent="decolagem" unique_id=1734372236]
+custom_minimum_size = Vector2(110, 0)
+offset_left = -128.0
+offset_top = -8.0
+offset_right = -18.0
+offset_bottom = 25.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_euk06")
+text = "Parabéns! Você conseguiu!"
+autowrap_mode = 2
+
+[node name="Creditos" type="Label" parent="." unique_id=1257729988]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -71.0
+offset_top = -100.0
+offset_right = 71.0
+offset_bottom = 122.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "CRÉDITOS
+
+Desenvolvido por:
+Thaís Ávila &
+Sarah  Rodrigues 
+
+Sprites:
+GrafxKid - itch.io
+
+Fonte: 
+Press Start 2P (CodeMan38)
+Feito com Godot Engine"
+horizontal_alignment = 1
+
+[node name="MenuButton" type="TextureButton" parent="." unique_id=1461885466]
+texture_filter = 1
+offset_left = 195.0
+offset_top = 223.0
+offset_right = 285.0
+offset_bottom = 260.0
+texture_normal = ExtResource("3_i8ljk")
+ignore_texture_size = true
+stretch_mode = 0

@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://ddlyh3qru0ovc"]
+
+[ext_resource type="Script" uid="uid://cyng7tyya6dhe" path="res://scripts/hdu.gd" id="1_ic4ay"]
+[ext_resource type="Texture2D" uid="uid://bqxdxdt8mov4c" path="res://sprites/coracao_cheio.png" id="2_otcix"]
+
+[node name="HDU" type="CanvasLayer" unique_id=687326286 groups=["hud"]]
+script = ExtResource("1_ic4ay")
+
+[node name="Coracoes" type="HBoxContainer" parent="." unique_id=1297300006]
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 37.0
+offset_bottom = 14.0
+theme_override_constants/separation = 2
+
+[node name="Coracao1" type="TextureRect" parent="Coracoes" unique_id=387285132]
+layout_mode = 2
+texture = ExtResource("2_otcix")
+
+[node name="Coracao2" type="TextureRect" parent="Coracoes" unique_id=511614778]
+layout_mode = 2
+texture = ExtResource("2_otcix")
+
+[node name="Coracao3" type="TextureRect" parent="Coracoes" unique_id=1571604795]
+layout_mode = 2
+texture = ExtResource("2_otcix")
+
+[node name="Pontos" type="Label" parent="." unique_id=2013901761]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -66.0
+offset_top = 6.0
+offset_right = -26.0
+offset_bottom = 29.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "Pontos: 0"
+
+[node name="Inimigos" type="Label" parent="." unique_id=1910182578]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -73.0
+offset_top = 18.0
+offset_right = -26.0
+offset_bottom = 45.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "Inimigos: 0/0
+"
+
+[node name="Aviso" type="Label" parent="." unique_id=263996389]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 40.0
+offset_right = 20.0
+offset_bottom = 63.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1

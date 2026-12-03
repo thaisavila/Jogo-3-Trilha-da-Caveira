@@ -5,17 +5,17 @@ const VAZIO = preload("res://sprites/coracao_vazio.png")
 
 @onready var coracoes = $Coracoes.get_children()
 @onready var label_pontos = $Pontos
-@onready var label_rockets = $Rockets
+@onready var label_inimigos = $Inimigos
 @onready var label_aviso = $Aviso
 
 func _ready():
 	label_aviso.hide()
 	Global.vidas_mudaram.connect(atualizar_vidas)
 	Global.pontos_mudaram.connect(atualizar_pontos)
-	Global.inimigos_mudaram.connect(atualizar_rockets)
+	Global.inimigos_mudaram.connect(atualizar_inimigos)
 	atualizar_vidas(Global.vidas)
 	atualizar_pontos(Global.pontos)
-	atualizar_rockets(Global.inimigos_derrotados, Global.inimigos_total)
+	atualizar_inimigos(Global.inimigos_derrotados, Global.inimigos_total)
 
 func atualizar_vidas(vidas):
 	for i in coracoes.size():
@@ -24,8 +24,8 @@ func atualizar_vidas(vidas):
 func atualizar_pontos(pontos):
 	label_pontos.text = "Pontos: %d" % pontos
 
-func atualizar_rockets(derrotados, total):
-	label_rockets.text = "Rockets: %d/%d" % [derrotados, total]
+func atualizar_inimigos(derrotados, total):
+	label_inimigos.text = "Inimigos: %d/%d" % [derrotados, total]
 	if total > 0 and derrotados == total:
 		mostrar_aviso("Bandeira liberada!")
 

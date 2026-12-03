@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://c1rjjb78d82c6"]
+
+[ext_resource type="Script" uid="uid://lpbhmh6mmf4n" path="res://scripts/tela_derrota.gd" id="1_ub6w7"]
+[ext_resource type="Texture2D" uid="uid://8rkbg4oqywj3" path="res://assets/perna_cabeluda1.png" id="2_7eacx"]
+[ext_resource type="Texture2D" uid="uid://b7xrnn0o0p6ju" path="res://assets/tentar_nov.png" id="3_25y64"]
+[ext_resource type="Texture2D" uid="uid://cmcu6i3yyobbb" path="res://assets/buttonMenu.png" id="4_psr50"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_euk06"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="TelaDerrota" type="CanvasLayer" unique_id=1412172676]
+process_mode = 3
+layer = 10
+script = ExtResource("1_ub6w7")
+
+[node name="Fundo" type="ColorRect" parent="." unique_id=1881951594]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="decolagem" type="Node2D" parent="." unique_id=1211862994]
+position = Vector2(425, 199)
+
+[node name="balão" type="Sprite2D" parent="decolagem" unique_id=639445434]
+texture_filter = 1
+position = Vector2(-16, 7)
+texture = ExtResource("2_7eacx")
+flip_h = true
+
+[node name="fala" type="Label" parent="decolagem" unique_id=2005104730]
+custom_minimum_size = Vector2(110, 0)
+offset_left = -181.0
+offset_top = -43.0
+offset_right = -31.0
+offset_bottom = 5.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_euk06")
+text = "Que pena! Você não conseguiu completar a trilha! A perna cabeluda te pegou!"
+autowrap_mode = 2
+
+[node name="Creditos" type="Label" parent="." unique_id=1473065741]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -71.0
+offset_top = -117.0
+offset_right = 71.0
+offset_bottom = 105.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 8
+text = "CRÉDITOS
+
+Desenvolvido por:
+Thaís Ávila &
+Sarah  Rodrigues 
+
+Sprites:
+GrafxKid - itch.io
+
+Fonte: 
+Press Start 2P (CodeMan38)
+
+Feito com Godot Engine"
+horizontal_alignment = 1
+
+[node name="TentarNovButton" type="TextureButton" parent="." unique_id=65534734]
+offset_left = 75.0
+offset_top = 222.0
+offset_right = 200.0
+offset_bottom = 256.0
+texture_normal = ExtResource("3_25y64")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="MenuButton" type="TextureButton" parent="." unique_id=473216862]
+offset_left = 252.0
+offset_top = 221.0
+offset_right = 376.0
+offset_bottom = 258.0
+texture_normal = ExtResource("4_psr50")
+ignore_texture_size = true
+stretch_mode = 0
