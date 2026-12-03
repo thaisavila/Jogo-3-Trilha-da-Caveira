@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b18wvebbsm6g5"]
+
+[ext_resource type="Script" uid="uid://clstwpunt5rq0" path="res://scripts/goiaba.gd" id="1_mwyhr"]
+[ext_resource type="Texture2D" uid="uid://d2u3lic63s7tp" path="res://assets/items/Fruits (16 x 16).png" id="1_soabl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ds1vb"]
+radius = 8.062258
+
+[node name="goiaba" type="Area2D" unique_id=1737577505]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_mwyhr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=463555969]
+position = Vector2(0, -3)
+texture = ExtResource("1_soabl")
+hframes = 7
+frame = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1834326070]
+position = Vector2(0, -1)
+shape = SubResource("CircleShape2D_ds1vb")

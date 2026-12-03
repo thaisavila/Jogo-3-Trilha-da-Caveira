@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://lpbhmh6mmf4n" path="res://scripts/tela_derrota.gd" id="1_ub6w7"]
 [ext_resource type="Texture2D" uid="uid://8rkbg4oqywj3" path="res://assets/perna_cabeluda1.png" id="2_7eacx"]
 [ext_resource type="Texture2D" uid="uid://b7xrnn0o0p6ju" path="res://assets/tentar_nov.png" id="3_25y64"]
-[ext_resource type="Texture2D" uid="uid://cmcu6i3yyobbb" path="res://assets/buttonMenu.png" id="4_psr50"]
+[ext_resource type="PackedScene" uid="uid://8mggr6fyphm0" path="res://scenes/menu_button.tscn" id="4_l31da"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_euk06"]
 content_margin_left = 3.0
@@ -92,11 +92,8 @@ texture_normal = ExtResource("3_25y64")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="MenuButton" type="TextureButton" parent="." unique_id=473216862]
-offset_left = 252.0
-offset_top = 221.0
-offset_right = 376.0
-offset_bottom = 258.0
-texture_normal = ExtResource("4_psr50")
-ignore_texture_size = true
-stretch_mode = 0
+[node name="MenuButton" parent="." unique_id=1677786550 instance=ExtResource("4_l31da")]
+offset_left = 251.0
+offset_top = 222.0
+offset_right = 341.0
+offset_bottom = 259.0

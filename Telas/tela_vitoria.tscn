@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://n2wcfcw7wq11" path="res://scripts/tela_vitoria.gd" id="1_3redg"]
 [ext_resource type="Texture2D" uid="uid://bm30uirkea2a3" path="res://assets/8 - Roach_Running (32 x 32).png" id="2_wy405"]
-[ext_resource type="Texture2D" uid="uid://cmcu6i3yyobbb" path="res://assets/buttonMenu.png" id="3_i8ljk"]
+[ext_resource type="PackedScene" uid="uid://8mggr6fyphm0" path="res://scenes/menu_button.tscn" id="3_wy405"]
 
 [sub_resource type="Gradient" id="Gradient_2ikp1"]
 interpolation_mode = 1
@@ -97,12 +97,4 @@ Press Start 2P (CodeMan38)
 Feito com Godot Engine"
 horizontal_alignment = 1
 
-[node name="MenuButton" type="TextureButton" parent="." unique_id=1461885466]
-texture_filter = 1
-offset_left = 195.0
-offset_top = 223.0
-offset_right = 285.0
-offset_bottom = 260.0
-texture_normal = ExtResource("3_i8ljk")
-ignore_texture_size = true
-stretch_mode = 0
+[node name="MenuButton" parent="." unique_id=1677786550 instance=ExtResource("3_wy405")]

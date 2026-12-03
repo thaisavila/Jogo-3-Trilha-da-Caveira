@@ -14,6 +14,8 @@
 [ext_resource type="Texture2D" uid="uid://upk2tclg0bg1" path="res://assets/PedraCaveira.png" id="13_jkv2x"]
 [ext_resource type="PackedScene" uid="uid://dlhv7g04h28cc" path="res://Telas/tela_vitoria.tscn" id="13_q7rgg"]
 [ext_resource type="PackedScene" uid="uid://deiastxmkgd0f" path="res://scenes/bandeira.tscn" id="14_hm672"]
+[ext_resource type="PackedScene" uid="uid://b18wvebbsm6g5" path="res://scenes/goiaba.tscn" id="15_q7rgg"]
+[ext_resource type="PackedScene" uid="uid://cf5w0mlpfqld7" path="res://scenes/laranja.tscn" id="16_hm672"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eb6dy"]
 texture = ExtResource("3_o6xl0")
@@ -892,3 +894,83 @@ position = Vector2(4657, -701)
 
 [node name="Bandeira" parent="." unique_id=743217991 instance=ExtResource("14_hm672")]
 position = Vector2(5369, -799)
+
+[node name="goiaba" parent="." unique_id=1737577505 instance=ExtResource("15_q7rgg")]
+position = Vector2(462, 599)
+
+[node name="goiaba2" parent="." unique_id=791846313 instance=ExtResource("16_hm672")]
+position = Vector2(432, 599)
+
+[node name="itens" type="Node2D" parent="." unique_id=1060988414]
+
+[node name="goiaba3" parent="." unique_id=1413554190 instance=ExtResource("16_hm672")]
+position = Vector2(487, 599)
+
+[node name="Inimigo" parent="." unique_id=1675819761 instance=ExtResource("10_5ev5v")]
+position = Vector2(799, 582)
+
+[node name="goiaba4" parent="." unique_id=1899547997 instance=ExtResource("15_q7rgg")]
+position = Vector2(751, 597)
+
+[node name="goiaba5" parent="." unique_id=833401431 instance=ExtResource("15_q7rgg")]
+position = Vector2(724, 597)
+
+[node name="goiaba6" parent="." unique_id=833789591 instance=ExtResource("16_hm672")]
+position = Vector2(691, 595)
+
+[node name="goiaba7" parent="." unique_id=1140420568 instance=ExtResource("16_hm672")]
+position = Vector2(955, 502)
+
+[node name="goiaba8" parent="." unique_id=528383523 instance=ExtResource("16_hm672")]
+position = Vector2(1539, 393)
+
+[node name="goiaba9" parent="." unique_id=2066418159 instance=ExtResource("16_hm672")]
+position = Vector2(1509, 393)
+
+[node name="goiaba10" parent="." unique_id=313273570 instance=ExtResource("16_hm672")]
+position = Vector2(1569, 393)
+
+[node name="goiaba11" parent="." unique_id=1999804473 instance=ExtResource("16_hm672")]
+position = Vector2(1597, 393)
+
+[node name="goiaba12" parent="." unique_id=186338944 instance=ExtResource("16_hm672")]
+position = Vector2(1563, -24)
+
+[node name="goiaba13" parent="." unique_id=336105666 instance=ExtResource("15_q7rgg")]
+position = Vector2(1592, -24)
+
+[node name="goiaba14" parent="." unique_id=317275933 instance=ExtResource("15_q7rgg")]
+position = Vector2(1622, -25)
+
+[node name="goiaba15" parent="." unique_id=2139777221 instance=ExtResource("16_hm672")]
+position = Vector2(1646, -26)
+
+[node name="goiaba16" parent="." unique_id=1294373934 instance=ExtResource("16_hm672")]
+position = Vector2(1890, -27)
+
+[node name="goiaba17" parent="." unique_id=507883174 instance=ExtResource("16_hm672")]
+position = Vector2(1819, -25)
+
+[node name="goiaba18" parent="." unique_id=839940891 instance=ExtResource("15_q7rgg")]
+position = Vector2(2544, -332)
+
+[node name="goiaba19" parent="." unique_id=449547647 instance=ExtResource("16_hm672")]
+position = Vector2(2510, -203)
+
+[node name="goiaba20" parent="." unique_id=71407299 instance=ExtResource("16_hm672")]
+position = Vector2(2534, -202)
+
+[node name="goiaba21" parent="." unique_id=1703027586 instance=ExtResource("16_hm672")]
+position = Vector2(2557, -203)
+
+[node name="goiaba22" parent="." unique_id=1116141199 instance=ExtResource("16_hm672")]
+position = Vector2(3504, -434)
+
+[node name="goiaba23" parent="." unique_id=53995562 instance=ExtResource("15_q7rgg")]
+position = Vector2(3615, -423)
+
+[node name="goiaba24" parent="." unique_id=1363117132 instance=ExtResource("16_hm672")]
+position = Vector2(4576, -634)
+
+[node name="goiaba25" parent="." unique_id=1522816975 instance=ExtResource("15_q7rgg")]
+position = Vector2(4728, -756)

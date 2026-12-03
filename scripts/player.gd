@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 const VELOCIDADE = 120.0
-const FORCA_PULO = -350.0
+const FORCA_PULO = -330.0
 const FORCA_QUIQUE = -250.0
 const KNOCKBACK = 150.0          #força do empurrão para o lado
 

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://8mggr6fyphm0"]
+
+[ext_resource type="Texture2D" uid="uid://cmcu6i3yyobbb" path="res://assets/buttonMenu.png" id="1_sd4kj"]
+[ext_resource type="Script" uid="uid://c172kxa02xil2" path="res://scripts/menu_button.gd" id="2_fpmxc"]
+
+[node name="MenuButton" type="TextureButton" unique_id=1677786550]
+texture_filter = 1
+offset_left = 195.0
+offset_top = 223.0
+offset_right = 285.0
+offset_bottom = 260.0
+texture_normal = ExtResource("1_sd4kj")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("2_fpmxc")
