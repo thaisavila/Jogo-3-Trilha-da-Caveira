@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://dr8aokmgl1sk"]
+
+[ext_resource type="Texture2D" uid="uid://bl5pbfhue87w2" path="res://assets/_Complete_static_BG_(288 x 208).png" id="1_g74u4"]
+[ext_resource type="Script" uid="uid://b660cql8amdfd" path="res://scripts/telainicial.gd" id="1_lwprd"]
+[ext_resource type="Texture2D" uid="uid://b65yjhoi0plso" path="res://assets/ButtonJogar.png" id="5_uiogy"]
+[ext_resource type="Texture2D" uid="uid://dearjmsj1bxee" path="res://assets/Trilha_da_caveira.png" id="6_4ts4y"]
+[ext_resource type="Texture2D" uid="uid://dynbxsv0hxyi5" path="res://assets/Tommy/Falling_Poses (32 x 32).png" id="7_a4t7k"]
+[ext_resource type="Texture2D" uid="uid://bhr05r8e3ttcl" path="res://assets/Tommy/Holding_Object_Falling (32 x 32).png" id="8_uiogy"]
+[ext_resource type="SpriteFrames" uid="uid://brubv2qn4fwyt" path="res://scenes/perna_frames.tres" id="8_wyimv"]
+[ext_resource type="Texture2D" uid="uid://cdqec1ebson50" path="res://assets/Tommy/Hurt (32 x 32).png" id="9_dklyh"]
+[ext_resource type="Texture2D" uid="uid://cx7c1n2htxgx8" path="res://assets/engrenagem.png" id="9_drne0"]
+[ext_resource type="Texture2D" uid="uid://bye02viqrea4o" path="res://assets/engrenagem_hover.png" id="10_shyl3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_maqls"]
+atlas = ExtResource("7_a4t7k")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a81ad"]
+atlas = ExtResource("7_a4t7k")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4alh8"]
+atlas = ExtResource("8_uiogy")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1n5k6"]
+atlas = ExtResource("9_dklyh")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ds1vb"]
+animations = [{
+"frames": [{
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_maqls")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_a81ad")
+}, {
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_4alh8")
+}, {
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_1n5k6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Control" type="Control" unique_id=406754345]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 622.0
+offset_top = 25.0
+offset_right = 622.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lwprd")
+
+[node name="CompleteStaticBg(288X208)" type="Sprite2D" parent="." unique_id=1849478961]
+texture_filter = 1
+position = Vector2(-384.25, 119.249985)
+scale = Vector2(1.6822917, 1.4110577)
+texture = ExtResource("1_g74u4")
+
+[node name="PlayButton" type="TextureButton" parent="." unique_id=166146615]
+texture_filter = 1
+layout_mode = 0
+offset_left = -437.0
+offset_top = 145.0
+offset_right = -321.0
+offset_bottom = 175.0
+texture_normal = ExtResource("5_uiogy")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="TrilhaDaCaveira" type="Sprite2D" parent="." unique_id=805751091]
+texture_filter = 1
+position = Vector2(-387, 69)
+scale = Vector2(0.3568528, 0.37351778)
+texture = ExtResource("6_4ts4y")
+
+[node name="Player" type="AnimatedSprite2D" parent="." unique_id=197843225]
+texture_filter = 1
+position = Vector2(-563.75, 179.5)
+scale = Vector2(2.796875, 2.4062505)
+sprite_frames = SubResource("SpriteFrames_ds1vb")
+autoplay = "default"
+frame_progress = 0.8063409
+
+[node name="Enemy" type="AnimatedSprite2D" parent="." unique_id=1101852264]
+texture_filter = 1
+position = Vector2(-184.00003, 179)
+scale = Vector2(2.13, 2)
+sprite_frames = ExtResource("8_wyimv")
+animation = &"andando"
+autoplay = "andando"
+flip_h = true
+
+[node name="BotaoConfig" type="TextureButton" parent="." unique_id=1944764041]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.367
+anchor_top = 0.011000001
+anchor_right = -0.367
+anchor_bottom = 0.011000001
+offset_left = -19.839996
+offset_top = -19.970001
+offset_right = 20.160004
+offset_bottom = 20.029999
+texture_normal = ExtResource("9_drne0")
+texture_hover = ExtResource("10_shyl3")

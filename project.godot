@@ -14,6 +14,10 @@ config/name="demo2"
 run/main_scene="uid://dr8aokmgl1sk"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
+[audio]
+
+buses/default_bus_layout="uid://bton3163sqg3u"
+
 [autoload]
 
 Global="*uid://hhsxykqycsp2"

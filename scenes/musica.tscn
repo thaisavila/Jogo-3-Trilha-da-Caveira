@@ -7,3 +7,4 @@ process_mode = 3
 stream = ExtResource("1_wskxf")
 volume_db = -8.0
 autoplay = true
+bus = &"Musica"

@@ -24,6 +24,8 @@ animation = &"parado"
 
 [node name="SomPisao" type="AudioStreamPlayer" parent="." unique_id=1988712401]
 stream = ExtResource("3_dqkch")
+bus = &"SFX"
 
 [node name="SomColeta" type="AudioStreamPlayer" parent="." unique_id=169922529]
 stream = ExtResource("4_qlg0r")
+bus = &"SFX"
