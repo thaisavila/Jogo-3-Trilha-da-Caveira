@@ -1,0 +1,61 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://brubv2qn4fwyt"]
+
+[ext_resource type="Texture2D" uid="uid://b7e8qn2lq7q1" path="res://assets/perna_cabeluda_frames.png" id="1_bjo7p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_21tsg"]
+atlas = ExtResource("1_bjo7p")
+region = Rect2(0, 0, 92, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4er16"]
+atlas = ExtResource("1_bjo7p")
+region = Rect2(92, 0, 92, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ui621"]
+atlas = ExtResource("1_bjo7p")
+region = Rect2(184, 0, 92, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_adsyq"]
+atlas = ExtResource("1_bjo7p")
+region = Rect2(0, 0, 92, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bpwjm"]
+atlas = ExtResource("1_bjo7p")
+region = Rect2(0, 0, 92, 46)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_21tsg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4er16")
+}],
+"loop": 1,
+"name": &"andando",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ui621")
+}],
+"loop": 0,
+"name": &"chutando",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_adsyq")
+}],
+"loop": 0,
+"name": &"morreu",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bpwjm")
+}],
+"loop": 0,
+"name": &"parada",
+"speed": 5.0
+}]

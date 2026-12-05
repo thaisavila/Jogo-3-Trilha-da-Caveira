@@ -2,6 +2,8 @@ extends CanvasLayer
 
 @onready var tentar_nov_button: TextureButton = $TentarNovButton
 @onready var menu_button: TextureButton = $MenuButton
+@onready var jogador: AnimatedSprite2D = $Jogador
+@onready var perna: AnimatedSprite2D = $Perna
 
 const FRAMES = {
 	"red": preload("res://scenes/red_frames.tres"),
@@ -10,7 +12,6 @@ const FRAMES = {
 
 func _ready():
 	hide()
-	$decolagem/fala.hide()
 	$Creditos.modulate.a = 0.0
 
 	tentar_nov_button.hide()
@@ -30,6 +31,10 @@ func _ready():
 	menu_button.pivot_offset = menu_button.size / 2.0
 
 func mostrar():
+	jogador.sprite_frames = FRAMES[Global.personagem]
+	jogador.flip_h = true
+	jogador.play("parado")
+	perna.play("andando")
 	show()
 	get_tree().paused = true
 	animar()
@@ -37,9 +42,15 @@ func mostrar():
 func animar():
 	var tween = create_tween()
 	tween.tween_interval(0.5)
-	tween.tween_callback($decolagem/fala.show)
-	tween.tween_interval(2.0)
-	tween.tween_property($decolagem, "position:y", -150.0, 5.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tween.tween_property(perna, "position:x", 268.0, 2.0)
+	tween.tween_callback(perna.play.bind("chutando"))
+	tween.tween_interval(0.15)
+	tween.tween_callback(jogador.play.bind("pulando"))
+	tween.tween_property(jogador, "position", Vector2(560, 20), 0.8).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_property(jogador, "rotation", TAU * 2, 0.8)
+	tween.tween_interval(0.3)
+	tween.tween_callback(perna.play.bind("parada"))
+	tween.tween_interval(0.5)
 	tween.tween_callback(mostrar_botoes)
 	tween.tween_property($Creditos, "modulate:a", 1.0, 1.0)
 	tween.tween_property(tentar_nov_button, "modulate:a", 1.0, 1.0)

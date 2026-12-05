@@ -1,73 +1,105 @@
 extends CharacterBody2D
 
-@export var velocidade := 40.0        # mais lento que o jogador
-@export var cai_das_bordas := false   # marque no Inspetor se quiser que um inimigo caia
+@export var velocidade := 30.0
+@export var cai_das_bordas := false
+@export var alcance_chute := 50.0
+@export var tempo_recarga := 1.2
 
 var morto := false
-var direcao := -1   # -1 = esquerda, 1 = direita
+var chutando := false
+var pode_chutar := true
+var direcao := -1
 var gravidade = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 @onready var anim = $AnimatedSprite2D
 @onready var detector = $DetectorBorda
+@onready var hitbox = $Hitbox
+@onready var forma_chute = $Hitbox/CollisionShape2D
+
+func _ready():
+	Global.registrar_inimigo()
+	hitbox.monitoring = false
+	atualizar_lado()
 
 func _physics_process(delta):
 	if not is_on_floor():
 		velocity.y += gravidade * delta
 
+	if chutando:
+		velocity.x = 0
+		move_and_slide()
+		return
+
 	velocity.x = direcao * velocidade
 	move_and_slide()
 
-	# vira se bater numa parede
 	if is_on_wall():
 		virar()
-	# ou se o raio não encontrar chão (chegou na beirada)
 	elif is_on_floor() and not cai_das_bordas and not detector.is_colliding():
 		virar()
 
-	anim.flip_h = direcao < 0
 	anim.play("andando")
+
+	if pode_chutar and jogador_na_frente():
+		chutar()
+
+func jogador_na_frente() -> bool:
+	var jogador = get_tree().get_first_node_in_group("player")
+	if jogador == null:
+		return false
+	var dx = jogador.global_position.x - global_position.x
+	var dy = abs(jogador.global_position.y - global_position.y)
+	return sign(dx) == direcao and abs(dx) <= alcance_chute and dy < 20
+
+func chutar():
+	chutando = true
+	pode_chutar = false
+	anim.play("chutando")
+	hitbox.set_deferred("monitoring", true)
+	get_tree().create_timer(0.5).timeout.connect(terminar_chute)
+
+func terminar_chute():
+	if morto:
+		return
+	hitbox.set_deferred("monitoring", false)
+	chutando = false
+	get_tree().create_timer(tempo_recarga).timeout.connect(recarregar)
+
+func recarregar():
+	pode_chutar = true
 
 func virar():
 	direcao *= -1
-	# leva o raio para a frente do novo lado
+	atualizar_lado()
+
+func atualizar_lado():
+	anim.flip_h = direcao < 0
 	detector.position.x = abs(detector.position.x) * direcao
+	forma_chute.position.x = abs(forma_chute.position.x) * direcao
 
-
-# alguém entrou na CABEÇA
 func _on_hurtbox_body_entered(body):
-	#print("entrou na cabeça: ", body.name, " | grupo player: ", body.is_in_group("player"), " | vel y: ", body.velocity.y)
 	if morto:
 		return
-	if morto:
-		return
-	# só morre se for o jogador E ele estiver caindo (velocity.y > 0)
 	if body.is_in_group("player") and body.velocity.y > 0:
 		morrer()
 		body.quicar()
 
-# alguém encostou no CORPO
 func _on_hitbox_body_entered(body):
 	if morto:
 		return
 	if body.is_in_group("player"):
-		body.tomar_dano(global_position.x) # na etapa 7B troca por dano de verdade
+		body.tomar_dano(global_position.x)
 
 func morrer():
 	morto = true
 	Global.ganhar_pontos(100)
 	Global.derrotar_inimigo()
-	set_physics_process(false)   # para de andar
-	# desliga as áreas e a colisão (set_deferred = "faz no fim do quadro",
-	# porque o Godot não deixa mexer em física no meio de um sinal de física)
+	set_physics_process(false)
 	$Hurtbox.set_deferred("monitoring", false)
 	$Hitbox.set_deferred("monitoring", false)
 	$CollisionShape2D.set_deferred("disabled", true)
-	# animação de morte: fica de cabeça para baixo e some
 	anim.play("morreu")
 	anim.flip_v = true
 	var tween = create_tween()
 	tween.tween_property(anim, "modulate:a", 0.0, 0.4)
-	tween.tween_callback(queue_free)   # depois de sumir, remove da cena
-	
-func _ready():
-	Global.registrar_inimigo()
+	tween.tween_callback(queue_free)

@@ -7,4 +7,4 @@ func _on_body_entered(body):
 		get_tree().call_group("tela_vitoria", "mostrar")
 	else:
 		print("faltam inimigas: ", Global.inimigos_derrotados, "/", Global.inimigos_total)
-		get_tree().call_group("hud", "mostrar_aviso", "Acabe com todos os besouros da trilha!")
+		get_tree().call_group("hud", "mostrar_aviso", "Derrote todas as pernas cabeludas!")

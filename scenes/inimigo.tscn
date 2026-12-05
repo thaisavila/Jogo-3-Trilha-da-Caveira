@@ -1,51 +1,16 @@
 [gd_scene format=3 uid="uid://w1am8um0tqt8"]
 
 [ext_resource type="Script" uid="uid://djhr4j4wnfie4" path="res://scripts/inimigo.gd" id="1_21tsg"]
-[ext_resource type="Texture2D" uid="uid://bm30uirkea2a3" path="res://assets/8 - Roach_Running (32 x 32).png" id="2_21tsg"]
-[ext_resource type="Texture2D" uid="uid://byuvjmb4433rc" path="res://assets/8 - Roach_Hurt (32 x 32).png" id="3_4er16"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ui621"]
-atlas = ExtResource("2_21tsg")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_adsyq"]
-atlas = ExtResource("2_21tsg")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jc2kt"]
-atlas = ExtResource("3_4er16")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_euk06"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ui621")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_adsyq")
-}],
-"loop": 1,
-"name": &"andando",
-"speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jc2kt")
-}],
-"loop": 1,
-"name": &"morreu",
-"speed": 5.0
-}]
+[ext_resource type="SpriteFrames" uid="uid://brubv2qn4fwyt" path="res://scenes/perna_frames.tres" id="2_61lki"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_euk06"]
-size = Vector2(12, 20)
+size = Vector2(14, 44)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2ikp1"]
-size = Vector2(14, 5)
+size = Vector2(14, 6)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_griol"]
-size = Vector2(14, 14)
+size = Vector2(26, 14)
 
 [node name="Inimigo" type="CharacterBody2D" unique_id=1336509283]
 collision_layer = 4
@@ -53,13 +18,13 @@ script = ExtResource("1_21tsg")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1176478344]
 texture_filter = 1
-position = Vector2(-0.70000005, 0.80000055)
-scale = Vector2(0.73125, 0.7)
-sprite_frames = SubResource("SpriteFrames_euk06")
-animation = &"andando"
+position = Vector2(0, -11)
+scale = Vector2(1.044, 1)
+sprite_frames = ExtResource("2_61lki")
+animation = &"parada"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=619760254]
-position = Vector2(0, 2)
+position = Vector2(0, -10)
 shape = SubResource("RectangleShape2D_euk06")
 
 [node name="DetectorBorda" type="RayCast2D" parent="." unique_id=1607453129]
@@ -71,7 +36,7 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=33068815]
-position = Vector2(0, -9)
+position = Vector2(0, -31)
 shape = SubResource("RectangleShape2D_2ikp1")
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=113231583]
@@ -79,7 +44,7 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=2108222763]
-position = Vector2(0, 5)
+position = Vector2(23, -10)
 shape = SubResource("RectangleShape2D_griol")
 
 [connection signal="body_entered" from="Hurtbox" to="." method="_on_hurtbox_body_entered"]
