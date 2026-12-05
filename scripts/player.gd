@@ -48,7 +48,10 @@ func atualizar_animacao(direcao):
 
 func quicar():
 	velocity.y = FORCA_QUIQUE
+	$SomPisao.play()
 
+func tocar_coleta():
+	$SomColeta.play()
 #  chamado pela hitbox da inimiga
 func tomar_dano(origem_x):
 	if invencivel:

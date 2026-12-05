@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 [autoload]
 
 Global="*uid://hhsxykqycsp2"
+Musica="*uid://bblirkldeiv8o"
 
 [display]
 

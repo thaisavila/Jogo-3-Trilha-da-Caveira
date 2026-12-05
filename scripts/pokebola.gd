@@ -14,6 +14,7 @@ func _on_body_entered(body):
 		return
 	coletada = true
 	Global.ganhar_vida()
+	body.tocar_coleta()
 	set_deferred("monitoring", false)
 	var tween = create_tween()
 	tween.tween_property(self, "scale", Vector2(1.5, 1.5), 0.15)

@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://dhrfkwxyssvp5"]
 
 [ext_resource type="Script" uid="uid://djhlcaykihhn7" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="AudioStream" uid="uid://c6rk15fugj7i3" path="res://assets/audio/pisao.ogg" id="3_dqkch"]
 [ext_resource type="SpriteFrames" uid="uid://bghcwtjolctg8" path="res://scenes/leaf_frames.tres" id="3_qhqgy"]
+[ext_resource type="AudioStream" uid="uid://cdov825hpctkn" path="res://assets/audio/coleta.wav" id="4_qlg0r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_euk06"]
 size = Vector2(12, 25)
@@ -19,3 +21,9 @@ sprite_frames = ExtResource("3_qhqgy")
 animation = &"parado"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=493563892]
+
+[node name="SomPisao" type="AudioStreamPlayer" parent="." unique_id=1988712401]
+stream = ExtResource("3_dqkch")
+
+[node name="SomColeta" type="AudioStreamPlayer" parent="." unique_id=169922529]
+stream = ExtResource("4_qlg0r")
