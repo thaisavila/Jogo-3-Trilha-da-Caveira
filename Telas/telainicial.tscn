@@ -93,7 +93,7 @@ frame_progress = 0.8063409
 
 [node name="Enemy" type="AnimatedSprite2D" parent="." unique_id=1101852264]
 texture_filter = 1
-position = Vector2(-184.00003, 179)
+position = Vector2(-260, 183)
 scale = Vector2(2.13, 2)
 sprite_frames = ExtResource("8_wyimv")
 animation = &"andando"

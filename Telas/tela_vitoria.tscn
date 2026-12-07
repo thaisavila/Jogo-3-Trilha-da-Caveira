@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dlhv7g04h28cc"]
 
 [ext_resource type="Script" uid="uid://n2wcfcw7wq11" path="res://scripts/tela_vitoria.gd" id="1_3redg"]
-[ext_resource type="Texture2D" uid="uid://bm30uirkea2a3" path="res://assets/8 - Roach_Running (32 x 32).png" id="2_wy405"]
+[ext_resource type="Texture2D" uid="uid://b7e8qn2lq7q1" path="res://assets/perna_cabeluda_frames.png" id="2_wy405"]
 [ext_resource type="PackedScene" uid="uid://8mggr6fyphm0" path="res://scenes/menu_button.tscn" id="3_wy405"]
 
 [sub_resource type="Gradient" id="Gradient_2ikp1"]
@@ -52,10 +52,10 @@ position = Vector2(425, 199)
 
 [node name="rocketGirl" type="Sprite2D" parent="decolagem" unique_id=1070338234]
 position = Vector2(7.199997, 13.199989)
-scale = Vector2(1.9499999, 2.075)
+scale = Vector2(1.88, 2)
 texture = ExtResource("2_wy405")
 flip_h = true
-hframes = 2
+hframes = 3
 
 [node name="fala" type="Label" parent="decolagem" unique_id=1734372236]
 custom_minimum_size = Vector2(110, 0)

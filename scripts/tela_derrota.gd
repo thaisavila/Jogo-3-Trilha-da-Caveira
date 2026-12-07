@@ -42,7 +42,7 @@ func mostrar():
 func animar():
 	var tween = create_tween()
 	tween.tween_interval(0.5)
-	tween.tween_property(perna, "position:x", 268.0, 2.0)
+	tween.tween_property(perna, "position:x", 275.0, 2.0)
 	tween.tween_callback(perna.play.bind("chutando"))
 	tween.tween_interval(0.15)
 	tween.tween_callback(jogador.play.bind("pulando"))

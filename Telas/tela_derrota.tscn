@@ -22,7 +22,7 @@ color = Color(0, 0, 0, 1)
 position = Vector2(300, 208)
 
 [node name="Perna" type="AnimatedSprite2D" parent="." unique_id=1672605096]
-position = Vector2(-40, 197)
+position = Vector2(-39, 212)
 sprite_frames = ExtResource("2_l31da")
 animation = &"chutando"
 
@@ -65,7 +65,7 @@ ignore_texture_size = true
 stretch_mode = 0
 
 [node name="MenuButton" parent="." unique_id=1677786550 instance=ExtResource("4_l31da")]
-offset_left = 288.0
+offset_left = 273.0
 offset_top = 220.0
-offset_right = 378.0
+offset_right = 363.0
 offset_bottom = 257.0
